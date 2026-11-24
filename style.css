@@ -3,8 +3,8 @@ html, body {
   padding: 0;
   align-content: center;
   text-align: center;
-  color: red;
-  background-color: blue;
+  color: rgb(0, 0, 0);
+  background-color: rgb(255, 255, 255);
 
 }
 canvas {
@@ -12,32 +12,107 @@ canvas {
 }
 
 .yuh {
-  background-color: lime;
+  background-color: rgb(255, 255, 255);
   border-color: black;
-  border-width: 10px;
-  margin-left: 300px;
-  margin-right: 300px;
+  border-width: 5px;
   padding-top: 5px;
   border-style: solid;
   padding-bottom: 10px;
+  margin-bottom: 50px;
 }
-.link-row {
-  text-align: center;
-  align-content: center;
-  display: flex;
+
+.left-column {
+  display: grid;
+  float: left;
+  width: 30%;
+}
+.middle {
+  display: grid;
+  float: center;
+}
+.right-column {
+  display: grid;
+  float: right;
+  width: 30%
+
+}
+
+.item-desc {
+  background-color:aquamarine;
+  padding-right: 40px;
+  padding-left: 10px;
+  display: grid;
+  float: right;
+  text-align: left;
+  width: 40%
+}
+
+.doc {
+  padding: 10px;
+  display: grid;
+  float: left;
+  text-align: left;
+  width: 50%;
 }
 
 .jbrt {
-  width: 200px;
+  max-height: 100%;
+  max-width: 100%;
+  display: block;
 }
+
 .link {
-  background-color: lime;
+  background-color: rgb(255, 255, 255);
   border-style: solid;
-  margin-top: 30px;
-  padding: 10px;
+  padding-top: 10px;
+  border-radius: 15px;
+  padding-bottom: 10px;
+  margin-left: 20%;
+  margin-right: 20%;
+  margin-top: 30%;
+  color: black;
+}
+
+.info {
+  background-color: white;
+}
+
+.me {
+  background-color: rgb(142, 44, 194);
+  border-style: solid;
+  padding-top: 10px;
+  border-radius: 15px;
+  padding-bottom: 10px;
+  margin-bottom: 40px;
+  margin-left: 20%;
+  margin-right: 20%;
   color: black;
 }
 
 h1 {
   text-shadow: 2px 2px 5px #000000;;
+}
+
+
+
+.filterDiv {
+  float: left;
+  background-color: #2196F3;
+  color: #ffffff;
+  width: 100px;
+  height: 100px;
+  line-height: 100px;
+  text-align: center;
+  margin: 2px;
+  display: none;
+}
+
+.show {
+  display: block;
+}
+
+.container {
+  margin-top: 20px;
+  overflow: hidden;
+  display: flexbox;
 }
