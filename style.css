@@ -204,3 +204,21 @@ a {
   display: flex;
   overflow: hidden;
 }
+
+.bday {
+  background-color:  rgb(255, 144, 40);
+  background-image: url("birthday-invite.jpg");
+  background-size: cover;
+  background-position: center -40px;
+  background-blend-mode: lighten;
+  color: rgb(161, 0, 110);
+  width: 400px;
+  height: 100px;
+  border-style: solid;
+  border-color: rgb(249, 120, 0);
+  line-height: 100px;
+  text-align: center;
+  margin-bottom: 100px;
+  display: flex;
+  overflow: hidden;
+}
