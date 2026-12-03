@@ -148,6 +148,12 @@ a {
   align-items: center;
 }
 
+.event-page {
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
 .mcdongle {
   background-color:  rgb(133, 189, 30);
   background-image: url("agave.jpg");
