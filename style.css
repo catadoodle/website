@@ -72,7 +72,7 @@ canvas {
 
 .jbrt {
   max-width: 100%;
-  max-height:100%
+  max-height: 100%;
   display: block;
 }
 
@@ -111,7 +111,7 @@ a {
   background-color: black;
 }
 
-.filterDiv {
+.media {
   float: left;
   background-color:  rgb(196, 250, 0);
   color: rgb(161, 0, 110);
@@ -122,7 +122,7 @@ a {
   line-height: 100px;
   text-align: center;
   margin: 2px;
-  display: none;
+  display: grid;
   overflow: hidden;
 }
 
@@ -140,4 +140,61 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.events {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+
+.mcdongle {
+  background-color:  rgb(133, 189, 30);
+  background-image: url("agave.jpg");
+  background-blend-mode: lighten;
+  color: rgb(161, 0, 110);
+  width: 400px;
+  height: 100px;
+  border-style: solid;
+  border-color: rgb(249, 120, 0);
+  line-height: 100px;
+  text-align: center;
+  margin-bottom: 100px;
+  display: flex;
+  overflow: hidden;
+}
+.rabie {
+  background-color:  rgb(133, 114, 53);
+  background-image: url("squil.jpg");
+  background-size: cover;
+  background-position: center -100px;
+  background-blend-mode: lighten;
+  color: rgb(161, 0, 110);
+  width: 400px;
+  height: 100px;
+  border-style: solid;
+  border-color: rgb(249, 120, 0);
+  line-height: 100px;
+  text-align: center;
+  margin-bottom: 100px;
+  display: flex;
+  overflow: hidden;
+}
+
+.les-mis {
+  background-color:  rgb(43, 125, 116);
+  background-image: url("les-missy.jpg");
+  background-size: cover;
+  background-position: center -185px;
+  background-blend-mode: lighten;
+  color: rgb(161, 0, 110);
+  width: 400px;
+  height: 100px;
+  border-style: solid;
+  border-color: rgb(249, 120, 0);
+  line-height: 100px;
+  text-align: center;
+  margin-bottom: 100px;
+  display: flex;
+  overflow: hidden;
 }
