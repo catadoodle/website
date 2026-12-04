@@ -1,10 +1,19 @@
-const levels = ["check", "goms", "crongs", "goms", "crongs", "end"]
+const levels = ["check", "goms", "crongs", "goms", "crongs", "text", "text", "text", "text", "text", "mcdongle"]
+const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood."]
+const mcdialogue = ["WHEHEHRUEHURHEHRIEHHEHUHDUEHUHWUHUEHUHUHUWHUE *Foams at the mouth*", "I wish I were a man... but at least I gom crong every time.", "Bees live inside me.", "Meow Meow I wish I wasn't gay."]
+const mcdeadalogue = ["ded", "ded", "ded", "ded"]
+let text_count = 0;
+let mcdongle = "start";
 let photos = [];
 let selected = [];
 let selected_pos = [];
 let current_photo;
 let question;
 let hint = false;
+let frames;
+let text_going;
+let guys = [];
+let room;
 
 async function setup() {
   let cnv = createCanvas(600, 600);
@@ -47,11 +56,18 @@ async function setup() {
   }
   photos.push(new photo(squares, [4, 5, 6, 8, 9, 10], [4, 5, 6, 7, 8, 9, 10, 11, 14]))
   ////////////////////////
+  guys[0] = await loadImage("squil.png");
+  guys[1] = await loadImage("grape.png");
+  guys[2] = await loadImage("mcdongle_small.png");
+  guys[3] = await loadImage("prince.png");
+  room = await loadImage("room.png");
   current_photo = random(photos);
-  question = 0;
+  question = 5;
+  
 }
 
 function draw() {
+  noSmooth()
   //noLoop()
   background("white");
   if (levels[question] == "goms" || levels[question] == "crongs") {
@@ -96,12 +112,71 @@ function draw() {
     rect(210, 285, 30, 30)
     pop();
   }
+  if (levels[question] == "text") {
+      background("black")
+      show_text(texts[text_count], 50, 200);
+    }
+  if (levels[question] == "mcdongle") {
+      background("black")
+      if (mcdongle == "start") {
+        image(room, 0, 0, 600, 600)
+        for (let i = 0; i < 4; i++) {
+        image(guys[i], 100*(i+1)+10, 175, 100, 100)
+        }
+      } else if (mcdongle[0] == "die") {
+        image(guys[mcdongle[1]], 100, 100, 400, 400)
+        push()
+        fill("magenta")
+        rect(0, 400, 600, 200)
+        pop()
+        show_text(mcdeadalogue[mcdongle[1]], 50, 410)
+        text("REFRESH TO TRY AGAIN", 300, 450)
+      } else {
+        image(guys[mcdongle], 100, 100, 400, 400)
+        push()
+        fill("magenta")
+        rect(0, 400, 600, 200)
+        pop()
+        show_text(mcdialogue[mcdongle], 50, 410)
+        text("⭐Give tiramisu", 300, 450)
+        text("⭐Go BACK", 300, 475)
+      }
+    }
+
   if (levels[question] == "end") {
      window.location.href = "goms-ONLY.html";
   }
 }
 
 function mousePressed() {
+  if (levels[question] == "mcdongle") {
+    if (mcdongle == "start") {
+    for (let i = 0; i < 4; i++) {
+      if (dist(mouseX, mouseY, 100*(i+1)+50, 195) < 40) {
+        mcdongle = i;
+        }
+      }
+    } else {
+      if (dist(mouseX, mouseY, 300, 450) < 10) {
+        if (mcdongle == 2) {
+          question += 1;
+          frames = 0;
+        } else {
+          mcdongle = ["die", mcdongle];
+        }
+
+      }
+      if (dist(mouseX, mouseY, 300, 475) < 10) {
+        mcdongle = "start";
+      }
+    }
+  }
+  if (levels[question] == "text" && text_going == false) {
+    text_count += 1;
+    question += 1;
+    frames = 0;
+  }
+
   if (levels[question] == "goms" || levels[question] == "crongs") {
     if (dist(mouseX, mouseY, 500, 545) < 30) {
       let sorted_selected = selected.sort()
@@ -117,6 +192,9 @@ function mousePressed() {
         print("corrent")
         hint = false;
         question += 1
+        if (levels[question] == "text") {
+          frames = 0;
+        }
         photos.splice(photos.indexOf(current_photo), 1);
         print(photos)
         current_photo = random(photos)
@@ -153,6 +231,25 @@ function mousePressed() {
     }
 }
 }
+
+function show_text(text_source, posx, posy) {
+  fill("white");
+  textAlign(LEFT, TOP)
+  text_going = true; //MAKE SURE TO UNCOMMENT LATER
+  let this_line = text_source.split("");
+  let current_text = "";
+  if (frames < this_line.length) {
+    for (let characters = 0; characters < frames; characters += 1) {
+      current_text += this_line[characters];
+    }
+  } else {
+    text(text_source, posx, posy, 500, 400);
+    text_going = false;
+  }
+  text(current_text, posx, posy, 500, 400);
+  frames += 0.5;
+}
+
 
 class photo {
   constructor(photos, crongs, goms) {
