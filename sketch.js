@@ -1,7 +1,7 @@
-const levels = ["check", "goms", "crongs", "goms", "crongs", "text", "text", "text", "text", "text", "mcdongle"]
-const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood."]
+const levels = ["check", "goms", "crongs", "goms", "crongs", "text", "text", "text", "text", "text", "mcdongle", "mctext", "mctext", "mctext", "mctext", "mctext", "yaoi", "yaoi-success", "mctext", "mctext", "mctext", "buh", "end", "fail-match"]
+const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood.", "", "Hey, you got it right-- I'm the McDongle.", "I have a secret to tell you.", "This tiramisu isn't actually for me--", "I'm trying to set somebody up on a date-- I need your help though.", "If you make a successful match, I'll be even more sure that you are a gom.", "Well, I'm pretty convinced of your gomhood.", "But I have ONE f inal test for you:", "Let's go to the Buh-- but you have to order the gommiest meal EVER!  TO PROVE YOUR GOMHOOD ONCE AND FOR ALL!!!!"]
 const mcdialogue = ["WHEHEHRUEHURHEHRIEHHEHUHDUEHUHWUHUEHUHUHUWHUE *Foams at the mouth*", "I wish I were a man... but at least I gom crong every time.", "Bees live inside me.", "Meow Meow I wish I wasn't gay."]
-const mcdeadalogue = ["ded", "ded", "ded", "ded"]
+const mcdeadalogue = ["UEHUWHEUHUTHRUHEUEHUSH *bites you*", "heh heh... I wish I was a man... but at least you are CRONGED", "ded", "Lol thatnks for the tiramisu I'm not him tho"]
 let text_count = 0;
 let mcdongle = "start";
 let photos = [];
@@ -13,7 +13,13 @@ let hint = false;
 let frames;
 let text_going;
 let guys = [];
+let yaois = [];
+let enj;
 let room;
+let exr;
+let dia;
+let font;
+let foods;
 
 async function setup() {
   let cnv = createCanvas(600, 600);
@@ -61,29 +67,51 @@ async function setup() {
   guys[2] = await loadImage("mcdongle_small.png");
   guys[3] = await loadImage("prince.png");
   room = await loadImage("room.png");
+  for (let i = 0; i < 4; i++) {
+    yaois.push(await loadImage("yaoi" + i +(".png")));
+  }
+  font = await loadFont("font.ttf");
+  enj = await loadImage("enj.png");
+  exr = await loadImage("exr.png");
+  dia = await loadImage("dialogue.png");
   current_photo = random(photos);
+
+  foods[0] = await loadImage("blue-macking.jpg");
+  foods[1] = await loadImage("picol.jpg");
+  foods[2] = await loadImage("pizzawolives.jpg");
+  foods[3] = await loadImage("ranch.jpg");
+  foods[4] = await loadImage("spurger-bparrow.jpg");
+
   question = 5;
   
 }
 
 function draw() {
+  textFont(font)
+  textSize(30)
   noSmooth()
   //noLoop()
   background("white");
   if (levels[question] == "goms" || levels[question] == "crongs") {
+    push()
     textAlign(CENTER, CENTER);
     textSize(20);
     fill("magenta");
     text("confirm", 500, 545);
     textAlign(LEFT, CENTER);
     text("Click all the squares that contain " + levels[question], 50, 50);
+    pop()
     if (hint == true) {
       if (levels[question] == "crongs") {
+        push()
         textSize(16);
         text("Remember to consider ALL crongs.  HINT: Phantom goms...", 50, 73);
+        pop()
       } else if (levels[question] == "goms") {
+        push()
         textSize(16);
         text("HINT: Gooms do not count as goms.", 50, 73);
+        pop()
       }
     }
       for (x = 0; x < 4; x++) {
@@ -116,6 +144,36 @@ function draw() {
       background("black")
       show_text(texts[text_count], 50, 200);
     }
+  if (levels[question] == "mctext") {
+      background("black")
+      image(guys[2], 10, 10, 500, 500)
+      image(dia, 0, 400, 600, 200)
+      show_text(texts[text_count], 20, 420, 500, 180);
+    }
+    if (levels[question] == "fail-match") {
+      background("black")
+      image(guys[2], 10, 10, 500, 500)
+      image(dia, 0, 400, 600, 200)
+      show_text("ooooh.... they didn't get along so well... you must not be a gom after all.  That's awkward... you should go now...", 20, 420, 500, 180);
+    }
+  if (levels[question] == "yaoi") {
+    image(enj, 0, 0, 600, 600);
+    image(dia, 0, 400, 600, 200)
+    for (let i = 0; i < 4; i++) {
+        image(yaois[i], 140*(i)+15, 450, 130, 130)
+      }
+    push()
+    textSize(25);
+    show_text("Look at this lonely soul, how about you try to make his little life count a little more by picking a match for him.", 20, 20)
+    pop()
+  }
+  if (levels[question] == "yaoi-success") {
+    image(exr, 0, 0, 600, 600);
+    image(dia, 0, 400, 600, 200)
+    show_text("Hey-- Its a great match!", 50, 410)
+    
+
+  }
   if (levels[question] == "mcdongle") {
       background("black")
       if (mcdongle == "start") {
@@ -126,20 +184,21 @@ function draw() {
       } else if (mcdongle[0] == "die") {
         image(guys[mcdongle[1]], 100, 100, 400, 400)
         push()
-        fill("magenta")
-        rect(0, 400, 600, 200)
+        image(dia, 0, 400, 600, 200)
         pop()
         show_text(mcdeadalogue[mcdongle[1]], 50, 410)
         text("REFRESH TO TRY AGAIN", 300, 450)
       } else {
         image(guys[mcdongle], 100, 100, 400, 400)
         push()
-        fill("magenta")
-        rect(0, 400, 600, 200)
+        image(dia, 0, 400, 600, 200)
         pop()
         show_text(mcdialogue[mcdongle], 50, 410)
-        text("⭐Give tiramisu", 300, 450)
-        text("⭐Go BACK", 300, 475)
+        push()
+        textAlign(LEFT, TOP)
+        text("[]Give tiramisu", 300, 520)
+        text("[]Go BACK", 300, 550)
+        pop()
       }
     }
 
@@ -149,29 +208,47 @@ function draw() {
 }
 
 function mousePressed() {
+  if (levels[question] == "yaoi" && text_going == false) {
+    for (let i = 0; i < 4; i++) {
+      if (dist(mouseX, mouseY, 140*(i)+15+70, 450+70) < 40) {
+        if (i == 0) {
+          question += 1;
+          text_going = true;
+          frames = 0;
+
+        } else {
+          question = levels.indexOf("fail-match");
+          frames = 0;
+        }
+      }
+    }
+  }
   if (levels[question] == "mcdongle") {
     if (mcdongle == "start") {
     for (let i = 0; i < 4; i++) {
-      if (dist(mouseX, mouseY, 100*(i+1)+50, 195) < 40) {
+      if (dist(mouseX, mouseY, 100*(i+1)+60, 175+50) < 40) {
         mcdongle = i;
+        
         }
       }
     } else {
-      if (dist(mouseX, mouseY, 300, 450) < 10) {
+      if (dist(mouseX, mouseY, 300+10, 520+10) < 10) {
         if (mcdongle == 2) {
           question += 1;
           frames = 0;
         } else {
           mcdongle = ["die", mcdongle];
+          frames = 0;
         }
 
       }
-      if (dist(mouseX, mouseY, 300, 475) < 10) {
+      if (dist(mouseX, mouseY, 300+10, 550+10) < 10) {
         mcdongle = "start";
+        frames = 0;
       }
     }
   }
-  if (levels[question] == "text" && text_going == false) {
+  if ((levels[question] == "text" || levels[question] == "mctext" || levels[question] == "yaoi-success") && text_going == false) {
     text_count += 1;
     question += 1;
     frames = 0;
