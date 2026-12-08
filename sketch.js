@@ -1,8 +1,8 @@
-const levels = ["check", "goms", "crongs", "goms", "crongs", "text", "text", "text", "text", "text", "mcdongle", "mctext", "mctext", "mctext", "mctext", "mctext", "yaoi", "yaoi-success", "mctext", "mctext", "mctext", "buh", "end", "fail-match"]
-const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood.", "", "Hey, you got it right-- I'm the McDongle.", "I have a secret to tell you.", "This tiramisu isn't actually for me--", "I'm trying to set somebody up on a date-- I need your help though.", "If you make a successful match, I'll be even more sure that you are a gom.", "Well, I'm pretty convinced of your gomhood.", "But I have ONE f inal test for you:", "Let's go to the Buh-- but you have to order the gommiest meal EVER!-- Something you've never had before... wink wink...  TO PROVE YOUR GOMHOOD ONCE AND FOR ALL!!!!"]
+const levels = ["check", "goms", "crongs", "goms", "crongs", "text", "text", "text", "text", "text", "mcdongle", "mctext", "mctext", "mctext", "mctext", "mctext", "yaoi", "yaoi-success", "mctext", "mctext", "mctext", "buh", "mctext", "mctext", "mctext", "end", "fail-match", "fail-hub"]
+const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood.", "", "Hey, you got it right-- I'm the McDongle.", "I have a secret to tell you.", "This tiramisu isn't actually for me--", "I'm trying to set somebody up on a date-- I need your help though.", "If you make a successful match, I'll be even more sure that you are a gom.", "Well, I'm pretty convinced of your gomhood.", "But I have ONE f inal test for you:", "Let's go to the Buh-- but you have to order the gommiest meal EVER!-- Something you've never had before... wink wink...  TO PROVE YOUR GOMHOOD ONCE AND FOR ALL!!!!", "WOW!!!", "You must really be a gom!!", "I suppose I can let you into the website now,"]
 const mcdialogue = ["WHEHEHRUEHURHEHRIEHHEHUHDUEHUHWUHUEHUHUHUWHUE *Foams at the mouth*", "I wish I were a man... but at least I gom crong every time.", "Bees live inside me.", "Meow Meow I wish I wasn't gay."]
 const mcdeadalogue = ["UEHUWHEUHUTHRUHEUEHUSH *bites you*", "heh heh... I wish I was a man... but at least you are CRONGED", "ded", "Lol thatnks for the tiramisu I'm not him tho"]
-const foods_name = ["blue macking cheese", "picol", "pizza with olive", "ranchero breakfast", "surger bparrow"]
+const foods_name = ["blue macking cheese", "picol", "pizza with olive", "ranchero breakfast", "surger bparrow", ""]
 let text_count = 0;
 let mcdongle = "start";
 let photos = [];
@@ -84,11 +84,12 @@ async function setup() {
   foods[4] = await loadImage("surger-bparrow.jpg");
   foods[5] = createImage(100, 100);
 
-  question = 5;
+  question = 0;
   
 }
 
 function draw() {
+  
   textFont(font)
   textSize(30)
   noSmooth()
@@ -158,6 +159,12 @@ function draw() {
       image(dia, 0, 400, 600, 200)
       show_text("ooooh.... they didn't get along so well... you must not be a gom after all.  That's awkward... you should go now...", 20, 420, 500, 180);
     }
+  if (levels[question] == "fail-hub") {
+      background("black")
+      image(guys[2], 10, 10, 500, 500)
+      image(dia, 0, 400, 600, 200)
+      show_text("ooooh.... That's awkward... I'm SURE you've been invited to one of those before... Since you're definetly not a gom, you should go now...", 20, 420, 500, 180);
+    }
   if (levels[question] == "yaoi") {
     image(enj, 0, 0, 600, 600);
     image(dia, 0, 400, 600, 200)
@@ -170,6 +177,7 @@ function draw() {
     pop()
   }
   if (levels[question] == "buh") {
+    show_text("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaa", -100, -100);
     push()
     fill("black")
     rect(135, 40, 340, 550);
@@ -279,7 +287,25 @@ function mousePressed() {
     question += 1;
     frames = 0;
   }
-
+  if (levels[question] == "buh" && text_going == false) {
+    console.log("printing")
+    for (x = 0; x < 2; x++) {
+        for (y = 0; y < 3; y++) {
+          if (dist(mouseX, mouseY, 230+x*150, 155+y*170) < 55) {
+            console.log((x+(y*2)))
+            if ((x+(y*2)) == 3) {
+              console.log("question plus 1")
+              question += 1;
+              frames = 0;
+            } else {
+              question = levels.indexOf("fail-hub");
+              frames = 0;
+              console.log("question change")
+            }
+          }
+        }
+      }
+    }
   if (levels[question] == "goms" || levels[question] == "crongs") {
     if (dist(mouseX, mouseY, 500, 545) < 30) {
       let sorted_selected = selected.sort()
