@@ -177,7 +177,7 @@ function draw() {
     pop()
   }
   if (levels[question] == "buh") {
-    show_text("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaa", -100, -100);
+    show_text("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaa", -1000, -1000);
     push()
     fill("black")
     rect(135, 40, 340, 550);
