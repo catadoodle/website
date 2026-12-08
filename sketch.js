@@ -178,6 +178,7 @@ function draw() {
   }
   if (levels[question] == "buh") {
     show_text("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaa", -1000, -1000);
+    console.log(text_going)
     push()
     fill("black")
     rect(135, 40, 340, 550);
@@ -285,7 +286,12 @@ function mousePressed() {
   if ((levels[question] == "text" || levels[question] == "mctext" || levels[question] == "yaoi-success") && text_going == false) {
     text_count += 1;
     question += 1;
+    
     frames = 0;
+    if (text_count == 13) {
+      console.log("13")
+      text_going = true;
+    }
   }
   if (levels[question] == "buh" && text_going == false) {
     console.log("printing")
