@@ -1,7 +1,8 @@
 const levels = ["check", "goms", "crongs", "goms", "crongs", "text", "text", "text", "text", "text", "mcdongle", "mctext", "mctext", "mctext", "mctext", "mctext", "yaoi", "yaoi-success", "mctext", "mctext", "mctext", "buh", "end", "fail-match"]
-const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood.", "", "Hey, you got it right-- I'm the McDongle.", "I have a secret to tell you.", "This tiramisu isn't actually for me--", "I'm trying to set somebody up on a date-- I need your help though.", "If you make a successful match, I'll be even more sure that you are a gom.", "Well, I'm pretty convinced of your gomhood.", "But I have ONE f inal test for you:", "Let's go to the Buh-- but you have to order the gommiest meal EVER!  TO PROVE YOUR GOMHOOD ONCE AND FOR ALL!!!!"]
+const texts = ["Hmm", "You're either a really good guesser... or a gom...", "But I can't be sure yet.", "Here: I'll give you a quest ONLY A GOM would be able to complete.", "Go give this tiramisu to Mr. McDongle.  If you successfully do this, he'll give you your next task to prove your gomhood.", "", "Hey, you got it right-- I'm the McDongle.", "I have a secret to tell you.", "This tiramisu isn't actually for me--", "I'm trying to set somebody up on a date-- I need your help though.", "If you make a successful match, I'll be even more sure that you are a gom.", "Well, I'm pretty convinced of your gomhood.", "But I have ONE f inal test for you:", "Let's go to the Buh-- but you have to order the gommiest meal EVER!-- Something you've never had before... wink wink...  TO PROVE YOUR GOMHOOD ONCE AND FOR ALL!!!!"]
 const mcdialogue = ["WHEHEHRUEHURHEHRIEHHEHUHDUEHUHWUHUEHUHUHUWHUE *Foams at the mouth*", "I wish I were a man... but at least I gom crong every time.", "Bees live inside me.", "Meow Meow I wish I wasn't gay."]
 const mcdeadalogue = ["UEHUWHEUHUTHRUHEUEHUSH *bites you*", "heh heh... I wish I was a man... but at least you are CRONGED", "ded", "Lol thatnks for the tiramisu I'm not him tho"]
+const foods_name = ["blue macking cheese", "picol", "pizza with olive", "ranchero breakfast", "surger bparrow"]
 let text_count = 0;
 let mcdongle = "start";
 let photos = [];
@@ -19,7 +20,7 @@ let room;
 let exr;
 let dia;
 let font;
-let foods;
+let foods = [];
 
 async function setup() {
   let cnv = createCanvas(600, 600);
@@ -80,7 +81,8 @@ async function setup() {
   foods[1] = await loadImage("picol.jpg");
   foods[2] = await loadImage("pizzawolives.jpg");
   foods[3] = await loadImage("ranch.jpg");
-  foods[4] = await loadImage("spurger-bparrow.jpg");
+  foods[4] = await loadImage("surger-bparrow.jpg");
+  foods[5] = createImage(100, 100);
 
   question = 5;
   
@@ -148,7 +150,7 @@ function draw() {
       background("black")
       image(guys[2], 10, 10, 500, 500)
       image(dia, 0, 400, 600, 200)
-      show_text(texts[text_count], 20, 420, 500, 180);
+      show_text(texts[text_count], 20, 410, 500, 180);
     }
     if (levels[question] == "fail-match") {
       background("black")
@@ -166,6 +168,30 @@ function draw() {
     textSize(25);
     show_text("Look at this lonely soul, how about you try to make his little life count a little more by picking a match for him.", 20, 20)
     pop()
+  }
+  if (levels[question] == "buh") {
+    push()
+    fill("black")
+    rect(135, 40, 340, 550);
+    noStroke();
+    pop()
+    push()
+      fill("yellow")
+      noStroke();
+      textSize(20)
+      text("Hub kiosk #real", 140, 45)
+    pop()
+    for (x = 0; x < 2; x++) {
+        for (y = 0; y < 3; y++) {
+          image(foods[x+(y*2)], 160+x*150, 85+y*170, 140, 140)
+          push()
+          fill("yellow")
+          noStroke();
+          textSize(14)
+          text(foods_name[x+(y*2)], 160+x*150, 225+y*170)
+          pop()
+        }
+      }
   }
   if (levels[question] == "yaoi-success") {
     image(exr, 0, 0, 600, 600);
